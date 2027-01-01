@@ -24,7 +24,7 @@ export function PocketSection({
       id={id}
       aria-labelledby={`${id}-heading`}
       style={pocketStyle(pocket)}
-      className="reveal mt-12 scroll-mt-24"
+      className="mt-12 scroll-mt-32 min-[32rem]:scroll-mt-24"
     >
       <h2
         id={`${id}-heading`}

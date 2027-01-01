@@ -5,10 +5,12 @@ import { ButtonLink } from "@/components/button";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { StatusBadge } from "@/components/status-badge";
+import { StructuredData } from "@/components/structured-data";
 import { TagList } from "@/components/tag";
 import { formatDate } from "@/lib/format";
 import { Mdx } from "@/lib/mdx";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
+import { pageMetadata, projectInfo } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -20,12 +22,7 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const project = getProjectBySlug((await params).slug);
-  if (!project) return {};
-  return {
-    title: project.title,
-    description: project.summary,
-    openGraph: { title: project.title, description: project.summary, type: "article" },
-  };
+  return project ? pageMetadata(projectInfo(project)) : {};
 }
 
 const LINK_LABEL = { demo: "Live demo", github: "Source", writeup: "Write-up" } as const;
@@ -40,6 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <Container className="py-12 sm:py-16">
+      <StructuredData page={projectInfo(project)} />
       <Link href="/projects" className="inline-flex items-center gap-2 font-pixel text-base font-medium tracking-wide text-dim transition hover:text-accent">
         <span aria-hidden>◀</span> All projects
       </Link>

@@ -20,6 +20,7 @@ export type ProjectLinks = Partial<Record<(typeof LINK_KEYS)[number], string>>;
 
 export type Project = Entry<{
   title: string;
+  subtitle?: string;
   summary: string;
   status: ProjectStatus;
   stack: string[];
@@ -32,6 +33,7 @@ export type Project = Entry<{
 function loadProjects(): Project[] {
   return loadCollection("projects", (f) => ({
     title: f.string("title"),
+    subtitle: f.optionalString("subtitle"),
     summary: f.string("summary"),
     status: f.oneOf("status", PROJECT_STATUSES),
     stack: f.stringArray("stack"),
@@ -50,8 +52,6 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return loadProjects().find((project) => project.slug === slug);
 }
 
-export function getFeaturedProjects(limit = 2): Project[] {
-  const all = loadProjects();
-  const featured = all.filter((project) => project.featured);
-  return (featured.length > 0 ? featured : all).slice(0, limit);
+export function getFeaturedProjects(all: Project[], limit = 2): Project[] {
+  return all.filter((project) => project.featured).slice(0, limit);
 }

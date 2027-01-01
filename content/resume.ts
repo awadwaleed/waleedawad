@@ -33,8 +33,8 @@ export const education: ResumeEducation[] = [
   {
     school: "George Mason University",
     degrees: [
-      { credential: "M.S. Computer Science", period: "Aug 2025 – Dec 2027" },
-      { credential: "B.S. Computer Science", period: "May 2023 – Dec 2026" },
+      { credential: "M.S. in Computer Science", period: "Expected May 2027" },
+      { credential: "B.S. in Computer Science", period: "Earned Dec 2026" },
     ],
   },
 ];
@@ -42,76 +42,57 @@ export const education: ResumeEducation[] = [
 export const skills: ResumeSkillGroup[] = [
   {
     group: "Languages",
-    items: ["Java", "C", "Python", "SQL", "TypeScript", "JavaScript", "Go", "Haskell"],
+    items: ["Python", "Java", "C", "Go", "TypeScript", "JavaScript", "SQL"],
   },
   {
-    group: "Technologies",
-    items: [
-      "React",
-      "Vue.js",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "PostgreSQL",
-      "REST APIs",
-      "AWS",
-      "Docker",
-      "Kubernetes",
-      "Linux",
-    ],
+    group: "Web & APIs",
+    items: ["React", "Next.js", "Node.js", "Express", "REST APIs", "HTTP", "WebRTC", "OpenAI APIs"],
   },
   {
-    group: "AI development",
-    items: [
-      "LLMs",
-      "Generative AI",
-      "AI agents",
-      "RAG",
-      "Embeddings",
-      "Vector databases",
-      "Tool calling",
-      "Model serving",
-    ],
+    group: "Cloud & data",
+    items: ["AWS", "Docker", "Kubernetes", "PostgreSQL", "MongoDB", "Linux"],
   },
   {
-    group: "Tools",
-    items: ["Git", "GitHub Actions", "CI/CD", "Unit testing", "Debugging"],
+    group: "Development",
+    items: ["Git", "GitHub Actions", "Jest", "Vitest", "CI/CD", "SDLC", "AI-assisted development"],
   },
   {
-    group: "Concepts",
+    group: "Core CS",
     display: "text",
     items: [
       "Data structures and algorithms",
       "Object-oriented programming",
-      "Software design",
-      "Backend development",
-      "Distributed systems",
       "Operating systems",
-      "Concurrent programming",
+      "Concurrency",
       "Networking",
     ],
+  },
+  {
+    group: "Systems & AI",
+    display: "text",
+    items: ["Distributed systems", "System design", "Scalability", "Reliability", "Generative AI", "LLMs"],
   },
 ];
 
 export const experience: ResumeJob[] = [
   {
+    company: "Tepeyac OB/GYN",
+    role: "IT Support Manager",
+    period: "Sep 2026 – Present",
+    bullets: [
+      "Serve as the sole IT administrator for 20–30 users, managing Windows workstations, Active Directory accounts, and access to clinical applications",
+      "Set up provider workstations and troubleshoot issues across Citrix, VPN connections, shared storage, and printers",
+      "Maintain the equipment inventory, manage access permissions, and document system changes",
+    ],
+  },
+  {
     company: "TUMI",
     role: "Associate Manager",
     period: "Jun 2024 – Present",
     bullets: [
-      "Managed store operations and led team performance to consistently exceed sales and service goals",
-      "Increased store conversion from 10% to 13% (a 30% lift)",
-      "Consistently met units-per-transaction and average-transaction targets; captured client info for 80% of shoppers",
-    ],
-  },
-  {
-    company: "Kate Spade New York",
-    role: "Supervisor",
-    period: "Jan 2022 – Jan 2023",
-    bullets: [
-      "Led a client outreach initiative using data-driven insights to improve retention by 10%",
-      "Motivated and coached a team of associates, increasing sales performance by 20%",
-      "Boosted average transaction value 12% by analyzing sales and customer feedback to refine strategy",
+      "Co-lead a five-person team, oversee daily store operations, and coach associates on sales and service",
+      "Helped raise store conversion from 10% to 13% by tracking sales trends and coaching associates on customer engagement",
+      "Cut average repair turnaround from 3–4 months to 3–4 weeks by improving how the team tracked repairs and followed up on delays",
     ],
   },
 ];

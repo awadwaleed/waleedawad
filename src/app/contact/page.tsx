@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import { ButtonLink } from "@/components/button";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { Panel } from "@/components/panel";
+import { StructuredData } from "@/components/structured-data";
+import { pageMetadata, pages } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Get in touch with ${siteConfig.name}.`,
-};
+export const metadata = pageMetadata(pages.contact);
 
 export default function ContactPage() {
   return (
     <Container className="py-12 sm:py-16">
+      <StructuredData page={pages.contact} />
       <PageHeader
         title="Contact"
         description="The fastest way to reach me is email. I’m also on LinkedIn and GitHub."
