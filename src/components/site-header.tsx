@@ -13,17 +13,17 @@ export function SiteHeader() {
     <header className="border-b-2 border-border bg-surface">
       <Container
         size="wide"
-        className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+        className="flex flex-col py-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:py-2"
       >
-        <Link href="/" className="flex items-center gap-2 font-pixel text-lg text-text">
+        <Link href="/" className="flex min-h-11 w-fit items-center gap-2 font-pixel text-lg text-text">
           <span
             aria-hidden
             className="size-2 rounded-full bg-live shadow-[0_0_6px_var(--color-live)]"
           />
           {siteConfig.name}
         </Link>
-        <nav aria-label="Main" className="-ml-[1em] overflow-x-auto pl-[1em]">
-          <ul className="flex items-center gap-x-5 sm:gap-x-6">
+        <nav aria-label="Main" className="max-sm:-mx-1">
+          <ul className="flex flex-wrap items-center justify-between gap-x-2 sm:gap-x-6">
             {links.map((link) => (
               <li key={link.href}>
                 <NavLink href={link.href} label={link.label} />

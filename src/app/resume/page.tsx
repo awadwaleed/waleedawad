@@ -1,18 +1,14 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import type { ReactNode } from "react";
 import { education, experience, skills, talks } from "@content/resume";
+import type { ReactNode } from "react";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { PocketSection } from "@/components/pocket-section";
 import { SectionNav, type SectionNavItem } from "@/components/section-nav";
+import { StructuredData } from "@/components/structured-data";
 import { TagList } from "@/components/tag";
-import { siteConfig } from "@/lib/site-config";
+import { pageMetadata, pages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Resume",
-  description: `${siteConfig.name}'s education, skills, and experience.`,
-};
+export const metadata = pageMetadata(pages.resume);
 
 // Mono rather than pixel: Pixelify's 5 reads like an S, and dates must be unambiguous.
 const DATE = "font-mono text-sm text-dim tabular-nums";
@@ -46,18 +42,8 @@ export default function ResumePage() {
 
   return (
     <Container className="py-12 sm:py-16">
-      <PageHeader
-        title="Resume"
-        description={
-          <>
-            Education, skills, and experience. Projects have{" "}
-            <Link href="/projects" className="text-accent underline underline-offset-2 hover:opacity-80">
-              their own page
-            </Link>
-            .
-          </>
-        }
-      />
+      <StructuredData page={pages.resume} />
+      <PageHeader title="Resume" />
 
       <SectionNav items={navItems} className="mt-8" />
 

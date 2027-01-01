@@ -12,7 +12,7 @@ export default function NotFound() {
           This page doesn&rsquo;t exist or has moved.
         </p>
         <p className="mt-8 font-pixel text-base font-medium tracking-wide text-text">Continue?</p>
-        <div className="mt-3 flex justify-center gap-3">
+        <div className="mt-3 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/">Yes — go home</ButtonLink>
           <ButtonLink href="/projects" variant="secondary">
             See projects

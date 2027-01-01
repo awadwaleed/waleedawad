@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { PixelIcon, type PixelIconName } from "@/components/pixel-icon";
 import { pocketStyle, type Pocket } from "@/lib/pocket";
 
@@ -9,63 +9,57 @@ export type SectionNavItem = { id: string; label: string; pocket: Pocket; icon: 
 /** Sticky jump menu for a long page. Highlights the section currently being read. */
 export function SectionNav({ items, className = "" }: { items: SectionNavItem[]; className?: string }) {
   const [active, setActive] = useState(items[0]?.id);
-  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const last = items[items.length - 1]?.id;
-    // The last section may be too short to ever reach the band, so the page bottom selects it.
-    const atBottom = () =>
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const sections = items
+      .map(({ id }) => document.getElementById(id))
+      .filter((section) => section !== null);
+    if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (atBottom()) return setActive(last);
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      // A section counts as "current" while it crosses a band just below the sticky menu.
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    for (const { id } of items) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+    function updateActive() {
+      // Use the same offset as anchor navigation, including the two-row mobile menu.
+      const offset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 1;
+      const current = sections.findLast((section) => section.getBoundingClientRect().top <= offset);
+      const atBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+      // On tall screens several anchors can land at the same final scroll position.
+      if (atBottom) {
+        const target = sections.find((section) => `#${section.id}` === window.location.hash);
+        if (target && target.getBoundingClientRect().top >= offset - 2) {
+          setActive(target.id);
+          return;
+        }
+      }
+      setActive(atBottom ? sections[sections.length - 1].id : (current ?? sections[0]).id);
     }
 
-    const onScroll = () => {
-      if (atBottom()) setActive(last);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    window.addEventListener("hashchange", updateActive);
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+      window.removeEventListener("hashchange", updateActive);
     };
   }, [items]);
-
-  // On narrow screens the menu scrolls sideways; keep the current chip in view. Scrolls only
-  // the menu itself (not the page), so it never fights the reader's vertical scrolling.
-  useEffect(() => {
-    const list = listRef.current;
-    const chip = list?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!list || !chip || list.scrollWidth <= list.clientWidth) return;
-    const left = chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2;
-    list.scrollTo({ left, behavior: "smooth" });
-  }, [active]);
 
   return (
     <nav
       aria-label="On this page"
-      className={`sticky top-0 z-10 -mx-5 border-b-2 border-border bg-bg/90 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8 ${className}`}
+      className={`sticky top-0 z-10 -mx-5 border-b-2 border-border bg-bg px-5 py-2 sm:-mx-8 sm:px-8 ${className}`}
     >
-      <ul ref={listRef} className="relative flex gap-2 overflow-x-auto [scrollbar-width:none]">
+      <ul className="grid grid-cols-2 gap-2 min-[32rem]:flex min-[32rem]:flex-wrap">
         {items.map(({ id, label, pocket, icon }) => {
           const current = id === active;
           return (
             <li key={id} style={pocketStyle(pocket)}>
               <a
                 href={`#${id}`}
-                aria-current={current ? "true" : undefined}
-                onClick={() => setActive(id)}
-                className={`flex shrink-0 items-center gap-2 rounded-md border-2 px-3 py-1 font-pixel text-base font-medium tracking-wide transition ${
+                aria-current={current ? "location" : undefined}
+                className={`flex min-h-11 items-center justify-center gap-2 rounded-md border-2 px-1 py-1 font-pixel text-base font-medium tracking-wide sm:px-3 ${
                   current
                     ? "border-(--pocket) bg-(--pocket) text-surface"
                     : "border-border text-dim hover:border-(--pocket) hover:text-(--pocket)"

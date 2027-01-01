@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
+import { StructuredData } from "@/components/structured-data";
 import { TagList } from "@/components/tag";
 import { getAllPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
+import { pageMetadata, pages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Notes on what I'm building and learning.",
+export const metadata = {
+  ...pageMetadata(pages.blog),
+  robots: getAllPosts().length === 0 ? { index: false, follow: true } : undefined,
 };
 
 export default function BlogPage() {
@@ -16,6 +17,7 @@ export default function BlogPage() {
 
   return (
     <Container className="py-12 sm:py-16">
+      <StructuredData page={pages.blog} />
       <PageHeader title="Blog" description="Notes on what I’m building and learning." />
 
       {posts.length === 0 ? (
